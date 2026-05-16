@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💌 a vintage love letter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: 
+                repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(213,105,137,0.08) 39px, rgba(213,105,137,0.08) 40px),
+                repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(213,105,137,0.08) 39px, rgba(213,105,137,0.08) 40px),
+                linear-gradient(160deg, #F3EEF1 0%, #f5e6ea 30%, #EA9CAF 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ============ FALLING FLOWERS ============ */
+        .flower {
+            position: fixed;
+            top: -10%;
+            font-size: 26px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.85;
+            }
+            70% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg) scale(0.4);
+                opacity: 0;
+            }
+        }
+
+        /* ============ BURST FLOWERS ============ */
+        .burst-flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10;
+            font-size: 30px;
+            animation: burst 1.2s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(0, 0) scale(0.2) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--bx), var(--by)) scale(1.4) rotate(var(--br));
+                opacity: 0;
+            }
+        }
+
+        /* ============ OPENING SCREEN ============ */
+        .opening-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(243, 238, 241, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+            text-align: center;
+            padding: 2rem;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .opening-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .opening-content {
+            animation: floatUp 1.8s ease-out;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .opening-content .decor {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 1.5rem;
+            animation: sway 2.5s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%,100% { transform: rotate(0deg); }
+            25% { transform: rotate(3deg); }
+            75% { transform: rotate(-3deg); }
+        }
+
+        .opening-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 2.8rem;
+            color: #D56989;
+            margin-bottom: 0.8rem;
+            text-shadow: 2px 2px 0 rgba(234,156,175,0.3);
+        }
+
+        .opening-content p {
+            font-size: 1.2rem;
+            color: #a06173;
+            margin-bottom: 2.5rem;
+            max-width: 300px;
+        }
+
+        .btn-enter {
+            background: #EA9CAF;
+            border: none;
+            color: white;
+            padding: 0.9rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(213,105,137,0.4);
+            transition: all 0.3s;
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-enter:hover {
+            background: #D56989;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(213,105,137,0.55);
+        }
+
+        /* ============ APP CONTAINER ============ */
+        .app {
+            position: relative;
+            z-index: 2;
+            width: 92%;
+            max-width: 620px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ============ PUZZLE BOX ============ */
+        .puzzle-box {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 30px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 40px rgba(213,105,137,0.15), inset 0 0 20px rgba(255,255,255,0.7);
+            border: 2.5px solid #D56989;
+            text-align: center;
+            transition: all 0.5s;
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .puzzle-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #D56989;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .puzzle-box p {
+            color: #c98da0;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .flower-options {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .flower-btn {
+            font-size: 4rem;
+            background: #fff0f3;
+            border: 3px dashed #D56989;
+            border-radius: 50%;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(213,105,137,0.15);
+            user-select: none;
+        }
+
+        .flower-btn:hover {
+            transform: scale(1.1);
+            background: #ffe4ea;
+            border: 3px solid #D56989;
+            box-shadow: 0 8px 20px rgba(213,105,137,0.3);
+        }
+
+        .flower-btn.wrong {
+            animation: shake 0.5s;
+            border-color: #c98da0;
+            background: #ffe0e5;
+        }
+
+        .puzzle-feedback {
+            min-height: 1.5rem;
+            margin-top: 1rem;
+            font-style: italic;
+            color: #D56989;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ============ LOGIN CARD ============ */
+        .card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 34px;
+            padding: 2.8rem 2.2rem;
+            box-shadow: 0 20px 50px rgba(213, 105, 137, 0.18), 0 0 0 1px rgba(255,255,255,0.6) inset;
+            border: 2.5px solid rgba(213, 105, 137, 0.35);
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 100%;
+            max-width: 500px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card.fading {
+            opacity: 0;
+            transform: scale(0.92);
+            pointer-events: none;
+        }
+
+        .login-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            font-style: italic;
+            color: #D56989;
+            margin-bottom: 0.4rem;
+        }
+
+        .login-box .subtitle {
+            color: #c98da0;
+            font-size: 0.95rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .login-box .flower-icon {
+            font-size: 2.8rem;
+            display: block;
+            margin-bottom: 0.2rem;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .password-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            align-items: center;
+            margin: 1.2rem 0 0.6rem;
+        }
+
+        .password-wrapper input {
+            width: 75%;
+            padding: 0.85rem 1.2rem;
+            border: 2px dashed #D56989;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            text-align: center;
+            outline: none;
+            background: #F3EEF1;
+            color: #D56989;
+            letter-spacing: 6px;
+            font-weight: 600;
+            transition: all 0.35s;
+        }
+
+        .password-wrapper input:focus {
+            border: 2px solid #D56989;
+            background: #fff;
+            box-shadow: 0 0 25px rgba(213, 105, 137, 0.35);
+        }
+
+        .password-wrapper input::placeholder {
+            color: #d4a5b3;
+            letter-spacing: 1px;
+            font-weight: 400;
+            font-size: 0.85rem;
+        }
+
+        .btn-open {
+            background: #EA9CAF;
+            border: none;
+            color: #fff;
+            padding: 0.8rem 2.4rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(213,105,137,0.4);
+            transition: all 0.3s;
+            letter-spacing: 0.03em;
+        }
+
+        .btn-open:hover {
+            background: #D56989;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(213,105,137,0.55);
+        }
+
+        .error-msg {
+            color: #D56989;
+            font-size: 0.88rem;
+            min-height: 1.3rem;
+            margin-top: 0.4rem;
+            font-style: italic;
+        }
+
+        .hint {
+            color: #C2DC80; /* Sorbet Stem */
+            font-size: 0.8rem;
+            margin-top: 0.6rem;
+            letter-spacing: 0.04em;
+        }
+
+        /* ============ ENVELOPE & LETTER ============ */
+        .envelope-scene {
+            display: none;
+            position: relative;
+            width: 100%;
+            height: 300px;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .envelope-scene.active {
+            display: flex;
+        }
+
+        .envelope {
+            position: relative;
+            width: 180px;
+            height: 120px;
+            perspective: 800px;
+            z-index: 5;
+            animation: envelopeIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes envelopeIn {
+            0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        .envelope-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #fdf2f5 0%, #f8dfe6 100%);
+            border-radius: 8px;
+            border: 2px solid #D56989;
+            box-shadow: 0 10px 30px rgba(213, 105, 137, 0.3);
+            z-index: 1;
+        }
+
+        .envelope-body::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -2px;
+            width: calc(100% + 4px);
+            height: 60px;
+            background: linear-gradient(180deg, #f8dfe6 0%, #f2ccd6 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-left: 2px solid #D56989;
+            border-right: 2px solid #D56989;
+            border-bottom: 2px solid #D56989;
+            border-radius: 0 0 8px 8px;
+            z-index: 0;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: -2px;
+            width: calc(100% + 4px);
+            height: 70px;
+            background: linear-gradient(180deg, #fef7f9 0%, #fdf2f5 100%);
+            border: 2px solid #D56989;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            z-index: 3;
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope-flap.open {
+            transform: rotateX(180deg);
+        }
+
+        .seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 32px;
+            height: 32px;
+            background: radial-gradient(circle, #D56989 0%, #b84d6e 100%);
+            border-radius: 50%;
+            z-index: 4;
+            box-shadow: 0 3px 10px rgba(213,105,137,0.5);
+            border: 2px solid #fef7f9;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s;
+        }
+
+        .seal.pulse {
+            animation: sealPulse 0.6s ease-out;
+        }
+
+        @keyframes sealPulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.6); opacity: 0.6; }
+            100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        }
+
+        .letter-peek {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 55px;
+            background: #fffef9;
+            border-radius: 4px;
+            z-index: 0;
+            border: 1.5px solid #e8cdd5;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .letter-peek.rise {
+            transform: translateX(-50%) translateY(-170px) scale(1.05);
+            z-index: 6;
+            height: auto;
+            min-height: 200px;
+            width: 94%;
+            border-radius: 12px;
+            border: 2px solid #D56989;
+        }
+
+        .letter-full {
+            display: none;
+            position: relative;
+            width: 100%;
+            max-width: 620px;
+            background-color: #fdf7f2;
+            background-image: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 4px,
+                rgba(194, 165, 155, 0.08) 4px,
+                rgba(194, 165, 155, 0.08) 8px
+            );
+            border-radius: 20px;
+            border: 3px double #D56989;
+            outline: 2px solid rgba(213, 105, 137, 0.3);
+            outline-offset: -8px;
+            box-shadow: 0 20px 60px rgba(213, 105, 137, 0.18), inset 0 0 30px rgba(255,240,240,0.7);
+            padding: 2.8rem 2.2rem;
+            text-align: left;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: letterAppear 0.7s ease-out forwards;
+            margin: 0 auto;
+        }
+
+        .letter-full.active {
+            display: block;
+        }
+
+        @keyframes letterAppear {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .ribbon {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-top: -1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .letter-full h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-style: italic;
+            color: #D56989;
+            text-align: center;
+            margin: 0.5rem 0 1.4rem;
+        }
+
+        .typewriter-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.55rem;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #3d2630;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 2rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #D56989;
+            font-style: italic;
+        }
+
+        .flower-deco {
+            text-align: center;
+            font-size: 2rem;
+            margin: 1rem 0;
+        }
+
+        .letter-full::-webkit-scrollbar {
+            width: 8px;
+        }
+        .letter-full::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.02);
+            border-radius: 10px;
+        }
+        .letter-full::-webkit-scrollbar-thumb {
+            background: #e2c4cf;
+            border-radius: 10px;
+            border: 2px solid #fdf7f2;
+        }
+
+        @media (max-width: 520px) {
+            .opening-content h1 {
+                font-size: 2rem;
+            }
+            .card, .puzzle-box {
+                padding: 2rem 1.2rem;
+                border-radius: 26px;
+            }
+            .login-box h2, .puzzle-box h3 {
+                font-size: 1.7rem;
+            }
+            .flower-btn {
+                font-size: 3rem;
+                width: 70px;
+                height: 70px;
+            }
+            .letter-full {
+                padding: 1.8rem 1.2rem;
+                max-height: 82vh;
+            }
+            .typewriter-text {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== OPENING SCREEN ===== -->
+    <div class="opening-screen" id="openingScreen">
+        <div class="opening-content">
+            <span class="decor">💌🌷💌</span>
+            <h1>Hello, congrats!</h1>
+            <p>this letter is just for you… <br> are you ready to open it?</p>
+            <button class="btn-enter" onclick="enterSite()">✨ enter ✨</button>
+        </div>
+    </div>
+
+    <!-- ===== FALLING FLOWERS ===== -->
+    <!-- (script generated) -->
+
+    <div class="app" id="appContainer">
+        <!-- PUZZLE BOX -->
+        <div class="puzzle-box hidden" id="puzzleBox">
+            <div class="ribbon">🎀</div>
+            <h3>🌿 find the secret flower</h3>
+            <p>pick the right bloom to reveal the keyhole…</p>
+            <div class="flower-options">
+                <div class="flower-btn" data-flower="tulip">🌷</div>
+                <div class="flower-btn" data-flower="rose">🌺</div>
+                <div class="flower-btn" data-flower="cherry">🌸</div>
+            </div>
+            <div class="puzzle-feedback" id="puzzleFeedback"></div>
+        </div>
+
+        <!-- LOGIN CARD -->
+        <div class="card hidden" id="loginCard">
+            <div class="login-box">
+                <span class="flower-icon">🌸🌷🌺</span>
+                <h2>a secret letter</h2>
+                <p class="subtitle">only for those who hold the key</p>
+                <div class="password-wrapper">
+                    <input type="text" id="passwordInput" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="enter secret code" autocomplete="off">
+                    <button class="btn-open" onclick="handleUnlock()">🌼 open letter 🌼</button>
+                </div>
+                <div class="error-msg" id="errorMsg"></div>
+                <div class="hint">💡 hint: your special day</div>
+            </div>
+        </div>
+
+        <!-- ENVELOPE SCENE -->
+        <div class="envelope-scene" id="envelopeScene">
+            <div class="envelope" id="envelopeEl">
+                <div class="envelope-flap" id="envelopeFlap"></div>
+                <div class="seal" id="sealEl">💗</div>
+                <div class="letter-peek" id="letterPeek"></div>
+                <div class="envelope-body"></div>
+            </div>
+        </div>
+
+        <!-- FULL LETTER -->
+        <div class="letter-full" id="letterFull">
+            <div class="ribbon">🎀</div>
+            <div class="flower-deco">💐🌷🌺🌸💐</div>
+            <h3>💌 for you 💌</h3>
+            <div class="typewriter-text" id="typewriter"></div>
+            <div class="signature">— nesa 🪷💗</div>
+            <div class="flower-deco" style="margin-top:0.5rem;">🌼🌷💖🌺🌼</div>
+        </div>
+    </div>
+
+    <script>
+        // Config
+        const PASSWORD = "250700";
+        const MESSAGE = `to my beloved sisters,
+
+hi hello annyeong!!!🪷💌
+how does it feel rn, i mean ITS YOUR WEDDING DAYYYYY OMGGGGG💍💍💍💍👰🏻‍♀️👰🏻‍♀️ like nervous, happy, excited or whatever❓❓
+
+and finally, after the storm u found the rainbow🌈🌈🌈🌈, yeyyy so happy😻😻😻
+
+i think ure happy rn cuz u marrying someone you love, someone who will accompany you for the rest of ur life, someone you need to always support you like we as ur family..
+
+okay lets flashback when we were little🧒🏻🧒🏻
+we grew up together, we play and we have so much fun. right now, i still cant believe it that today is ur wedding day, which means ur gonna be someones wife👀👀👀. i consider u as my sibling btw.., not as your cousins cuz i love u so much<333. and i still cant believe it, that the little girl who used to played with me when i was little, shared stories n cried together with me, is marrying her forever love today🧸🧸 
+whenever we have free time together, it was a very beautiful memory🔒🔒, i swear. and im glad to be ur family<333
+
+eumh, the saddest part is i cant attend ur special day, and im so sorry😔😔 cuz i have a mid term exam😭😭😭, but dont worry i will be there in sidoarjo😎 #siapmengguncangsidoarjo
+
+happy wedding to both of u. be happy forever, and i would be happy toooooo!!!!. may allah bless your marriage and keep your hearts united forever and grant you both a lifetime of sakinah, mawaddah, warahmah, and mutual understanding <33333 (oh i wish i can say this infront of u both😿😿). 
+but since i can't.., im sending you the biggest virtual hug from afar🫂🫂🫂🤍
+
+even though ure married now, lets still have fun when we have free time together😘😘😘😘 
+ 
+i think thats all^^ and see ya at sidoarjo AND I JUST WANNA SAY SORRY AGAIN CUZ I WOULD BE LATE OKAYYY (EXAM ON SATURDAYY HOW CRAZY IS THAT😡😡😡???????). okay, see ya💕💕💕
+
+many love, 
+nesa🪷💗`;
+
+        // ============ DOM REFS ============
+        const openingScreen = document.getElementById('openingScreen');
+        const puzzleBox = document.getElementById('puzzleBox');
+        const puzzleFeedback = document.getElementById('puzzleFeedback');
+        const loginCard = document.getElementById('loginCard');
+        const envelopeScene = document.getElementById('envelopeScene');
+        const envelopeFlap = document.getElementById('envelopeFlap');
+        const sealEl = document.getElementById('sealEl');
+        const letterPeek = document.getElementById('letterPeek');
+        const letterFull = document.getElementById('letterFull');
+        const appContainer = document.getElementById('appContainer');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMsg = document.getElementById('errorMsg');
+
+        // ============ OPENING → PUZZLE ============
+        function enterSite() {
+            openingScreen.classList.add('hidden');
+            puzzleBox.classList.remove('hidden');
+            // fokuskan perhatian ke puzzleBox dengan scroll
+            puzzleBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // ============ PUZZLE ============
+        const flowerButtons = document.querySelectorAll('.flower-btn');
+        flowerButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const flower = this.dataset.flower;
+                if (flower === 'rose') {
+                    puzzleFeedback.textContent = '🌸 yes! the rose was the key…';
+                    puzzleFeedback.style.color = '#D56989';
+                    setTimeout(() => {
+                        puzzleBox.classList.add('hidden');
+                        loginCard.classList.remove('hidden');
+                        passwordInput.focus();
+                    }, 600);
+                } else {
+                    this.classList.add('wrong');
+                    puzzleFeedback.textContent = '🌱 not that one… try again!';
+                    puzzleFeedback.style.color = '#c98da0';
+                    setTimeout(() => this.classList.remove('wrong'), 500);
+                }
+            });
+        });
+
+        // ============ BURST ============
+        function spawnBurst(x, y) {
+            const emojis = ['🌸', '🌷', '🌺', '💮', '🌼', '💐', '🪷', '🏵️', '💖', '✨', '🩷'];
+            const count = 28;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.classList.add('burst-flower');
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.left = x + 'px';
+                el.style.top = y + 'px';
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 70 + Math.random() * 180;
+                el.style.setProperty('--bx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--by', Math.sin(angle) * dist - 50 - Math.random() * 80 + 'px');
+                el.style.setProperty('--br', (Math.random() * 720 - 360) + 'deg');
+                el.style.fontSize = (22 + Math.random() * 32) + 'px';
+                el.style.animationDuration = (0.8 + Math.random() * 1.2) + 's';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1600);
+            }
+        }
+
+        // ============ TYPEWRITER ============
+        function typeWriter(element, text, speed = 25) {
+            let i = 0;
+            element.innerHTML = '';
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // ============ UNLOCK ============
+        function handleUnlock() {
+            const userPass = passwordInput.value.trim();
+            if (userPass === "") {
+                errorMsg.textContent = "🌸 please enter the password…";
+                shakeElement(passwordInput);
+                return;
+            }
+            if (!/^\d+$/.test(userPass)) {
+                errorMsg.textContent = "🌼 numbers only, please!";
+                shakeElement(passwordInput);
+                return;
+            }
+            if (userPass !== PASSWORD) {
+                errorMsg.textContent = "💔 wrong password… try again!";
+                shakeElement(passwordInput);
+                return;
+            }
+
+            errorMsg.textContent = "";
+            passwordInput.disabled = true;
+            loginCard.classList.add('fading');
+
+            setTimeout(() => {
+                loginCard.style.display = 'none';
+                envelopeScene.classList.add('active');
+                const rect = envelopeScene.getBoundingClientRect();
+                const cx = rect.left + rect.width/2;
+                const cy = rect.top + rect.height/2;
+
+                setTimeout(() => {
+                    envelopeFlap.classList.add('open');
+                    sealEl.classList.add('pulse');
+                    spawnBurst(cx, cy);
+
+                    setTimeout(() => {
+                        letterPeek.classList.add('rise');
+                        setTimeout(() => {
+                            envelopeScene.style.display = 'none';
+                            envelopeScene.classList.remove('active');
+                            letterFull.classList.add('active');
+                            appContainer.style.maxWidth = '680px';
+                            appContainer.style.width = '95%';
+                            const tw = document.getElementById('typewriter');
+                            typeWriter(tw, MESSAGE, 25);
+                            letterFull.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 700);
+                    }, 500);
+                }, 500);
+            }, 400);
+        }
+
+        function shakeElement(el) {
+            el.style.animation = "shake 0.5s";
+            setTimeout(() => el.style.animation = "", 500);
+        }
+
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') handleUnlock();
+        });
+
+        // ============ FALLING FLOWERS ============
+        function createFallingFlowers() {
+            const flowers = ['🌸', '🌷', '🌺', '💮', '🌼', '💐', '🪷', '🏵️', '🩷'];
+            const container = document.body;
+            function create() {
+                const f = document.createElement('div');
+                f.classList.add('flower');
+                f.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                f.style.left = Math.random() * 100 + '%';
+                f.style.fontSize = (Math.random() * 22 + 16) + 'px';
+                f.style.opacity = Math.random() * 0.7 + 0.25;
+                const dur = Math.random() * 6 + 6;
+                f.style.animationDuration = dur + 's';
+                f.style.animationDelay = Math.random() * 6 + 's';
+                container.appendChild(f);
+                setTimeout(() => { if (f.parentNode) f.remove(); }, (dur + 6) * 1000);
+            }
+            for (let i = 0; i < 12; i++) setTimeout(create, i * 250);
+            setInterval(create, 700);
+        }
+
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%,100% { transform: translateX(0); }
+                20% { transform: translateX(-10px); }
+                40% { transform: translateX(10px); }
+                60% { transform: translateX(-5px); }
+                80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        window.addEventListener('load', () => {
+            createFallingFlowers();
+            // Jika ingin opening langsung tampil, pastikan puzzleBox tersembunyi
+            puzzleBox.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
